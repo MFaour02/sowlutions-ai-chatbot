@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  project: MyString
+  error_code: MyString
+  title: MyString
+  solution: MyString
+  submitted_by: MyString
+
+two:
+  project: MyString
+  error_code: MyString
+  title: MyString
+  solution: MyString
+  submitted_by: MyString
