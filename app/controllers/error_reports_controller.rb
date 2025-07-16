@@ -12,9 +12,9 @@ class ErrorReportsController < ApplicationController
   end
 
   def create
-    @error_report = Errorreport.new(error_report_params)
+    @error_report = ErrorReport.new(error_report_params)
     if @error_report.save
-      if @error_report[:error_report][:screenshot].present?
+      if params[:error_report][:screenshot].present?
         @error_report.screenshot.attach(params[:error_report][:screenshot])
       end
       redirect_to @error_report, notice: "Error report submitted successfully!"
