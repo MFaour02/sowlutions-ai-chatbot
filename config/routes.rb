@@ -11,4 +11,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  resources :error_reports, only: [ :new, :create, :index, :show ]
+  root "error_reports#index"
 end

@@ -1,0 +1,18 @@
+<h1>Error Report Details</h1>
+
+<p><strong>Project:</strong> <%= @error_report.project %></p>
+<p><strong>Error Code:</strong> <%= @error_report.error_code %></p>
+<p><strong>Title:</strong> <%= @error_report.title %></p>
+<p><strong>Solution:</strong></p>
+<p><%= simple_format(@error_report.solution) %></p>
+<p><strong>Submitted By:</strong> <%= @error_report.submitted_by.presence || "N/A" %></p>
+<p><strong>Submitted At:</strong> <%= @error_report.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+
+<% if @error_report.screenshot.attached? %>
+  <p><strong>Screenshot:</strong></p>
+  <%= image_tag url_for(@error_report.screenshot), style: "max-width: 600px;" %>
+<% else %>
+  <p><em>No screenshot provided.</em></p>
+<% end %>
+
+<%= link_to "Back to All Error Reports", error_reports_path %>
